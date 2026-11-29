@@ -1,0 +1,15 @@
+Okosotthon Szimulációs és Vezérlő Rendszer – v1.0.0
+
+Elkészült funkciók
+
+Objektumorientált modell (model): Megvalósult a Devices absztrakt ősosztály, a SmartHome vezérlőosztály, az EcoModeable interfész, valamint a SmartThermostat, SmartAirpurifier, SmartAirhumidifier és SmartLamp osztályok hagyományos Java tömbökre építve, külső könyvtárak nélkül.
+ID-alapú vezérlés és kategorizálás: Minden eszköz egyedi azonosítóval és kategória/szoba besorolással rendelkezik; támogatott az egyedi be-/kikapcsolás, az work() metódus hívása, az összes aktív eszköz működtetése, valamint az aktuális összfogyasztás kijelzése.
+Szelektív Eco üzemmód: Az EcoModeable interfészt kizárólag a SmartThermostat és a SmartAirpurifier valósítja meg, aktív állapotban 75%-ra mérsékelve az alapfogyasztást.
+Csomagszintű felelősségmegosztás (ui, action, persistence): A bemenetkezelés, a menümegjelenítés, a listázás, az egyes menüműveletek és a perzisztencia külön osztályokba került, tehermentesítve a Main osztályt.
+JSON állapotmentés és -visszatöltés: A ház környezeti adatai és az eszközök állapota — beleértve a mentéskor fennálló be-/kikapcsolt (isOn) és Eco állapotot is — JSON fájlba menthető és onnan visszaállítható.
+
+Ismert korlátok
+
+Rögzített tömbkapacitás: Az eszközök tárolása előre megadott kapacitású (CAPACITY) tömbben történik, dinamikus átméretezés nélkül.
+Célzott JSON-feldolgozás: A saját JSON-szerializáló és -deszerializáló az alkalmazás adatszerkezetére készült, így általános célú vagy tetszőlegesen összetett JSON fájlok kezelésére nem minden esetben alkalmas.
+Kizárólag konzolos felület: A vezérlés szabványos konzolon keresztül, szöveges menüpontokkal történik.
